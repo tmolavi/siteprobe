@@ -2,6 +2,8 @@
 
 # SiteProbe
 
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
+
 **Open-source autonomous website auditor & fixer for SEO, GEO, performance, accessibility and technical web quality.**
 
 [![CI](https://github.com/tmolavi/siteprobe/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/siteprobe/actions)
@@ -510,6 +512,27 @@ SiteProbe's SSR and rendering analysis draws architectural inspiration from prom
 * **`is-ssr` & regex/ast hydration analyzers**: Inspecting hydration state payloads (`__NEXT_DATA__`, `__NUXT_DATA__`, `window.__remixContext`, `astro-island`).
 * **`puppeteer-ssr-checker` & Rendertron**: Comparing initial raw server markup against rendered client DOM.
 * **Model Context Protocol (`@modelcontextprotocol/server-puppeteer` & `server-fetch`)**: Standardizing browser inspection primitives and raw HTTP fetching for AI agents.
+
+---
+
+## 🤖 AI Models, APIs & Integrations
+
+SiteProbe runs **100% deterministically with zero paid API keys** for crawling, technical SEO, SSR/hydration auditing, Schema.org validation, `/llms.txt` checks, and local code remediation.
+
+Optional external integrations can be enabled via environment variables without modifying core logic:
+- **AI LLM Reasoning (Optional):** Any OpenAI-compatible provider (OpenAI `gpt-4o-mini`, Google `gemini-2.5-flash`, Anthropic `claude-sonnet-4-5`, or local Ollama) via `LLM_API_KEY` / `LLM_BASE_URL` for semantic content analysis.
+- **Analytics & Search APIs (Optional):** Google Search Console (`GOOGLE_APPLICATION_CREDENTIALS`) and GA4 (`GA4_PROPERTY_ID`) for Google Update Impact Triage.
+- **Headless Rendering (Optional):** Local Playwright (`pip install siteprobe[browser]`) and Lighthouse CLI.
+
+See the full provider matrix, fallback patterns, and `.env` templates in [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md).
+
+---
+
+## 📚 Related Research & Articles
+
+- **[AI Visibility Audit Checklist (2026)](https://molavi.pro/notes/ai-visibility-audit-checklist-2026)** — Practical technical and GEO audit checklist for improving brand and site visibility across AI search engines.
+- **[What Is GEO? Generative Engine Optimization](https://molavi.pro/notes/what-is-geo)** — Foundational guide to Generative Engine Optimization and how AI search systems retrieve and cite sources.
+- **[Free Web Intelligence, SSR Audit & AI Search (GEO) Tool](https://molavi.pro/tools/web-intelligence)** — Live interactive web intelligence analyzer for technical SEO, SSR readiness, and GEO checks.
 
 ---
 ## 📄 License
