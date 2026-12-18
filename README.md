@@ -68,10 +68,10 @@ It doesn't just find a missing canonical tag, an unlabelled accessibility input,
 | Component / Feature | Implementation Status | Test Coverage | Description |
 | :--- | :---: | :---: | :--- |
 | **AsyncIO Crawler** | **WORKING** | Verified (Unit & Live) | Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing. |
-| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, redirect chains, canonicals, robots/sitemap. |
+| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, unsafe `target="_blank"` (`noopener`/`noreferrer`), redirect chains, canonicals, robots/sitemap. |
 | **SSR & Hydration Audit** | **WORKING** | Verified (Unit & Live) | Framework signatures, client-only SPA empty shells, and raw server SEO tag parity. |
-| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, alt tags, hreflangs. |
-| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, Organization, Article, Breadcrumb, and FAQ schemas. |
+| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, missing & duplicate `alt` tags, hreflangs. |
+| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, `@graph` & multi-type unwrapping, Organization, Article, Breadcrumb, and FAQ schemas. |
 | **GEO / AEO Readiness** | **WORKING** | Verified (Unit & Live) | Bot directives (OAI-SearchBot, PerplexityBot, ClaudeBot), `/llms.txt`, QA markup. |
 | **Deterministic Scoring** | **WORKING** | Verified (Unit & Live) | 100% transparent formula with itemized deductions and pillar breakdowns. |
 | **Safe Autofix Engine** | **WORKING** | Verified (Unit & Live) | Local file modifier for meta tags, canonicals, alt attributes, robots.txt, llms.txt. |

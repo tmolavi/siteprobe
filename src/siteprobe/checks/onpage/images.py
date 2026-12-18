@@ -32,4 +32,26 @@ class ImagesCheck(BaseCheck):
                 required_capability="source_code",
                 verification_check="onpage.images",
             ))
+
+        seen_alts: Dict[str, List[str]] = {}
+        for img in page.images:
+            if img.alt:
+                seen_alts.setdefault(img.alt, []).append(img.src)
+        dup_alts = {alt: srcs for alt, srcs in seen_alts.items() if len(srcs) > 1}
+        if dup_alts:
+            findings.append(Finding(
+                id="onpage.images.duplicate_alt",
+                category=self.category,
+                severity=Severity.LOW,
+                confidence=0.95,
+                url=page.url,
+                title=f"{len(dup_alts)} duplicate non-empty alt text value(s) across images",
+                evidence={"duplicates": {k: len(v) for k, v in list(dup_alts.items())[:5]}},
+                why_it_matters="Identical alt attributes across distinct images reduce semantic clarity for screen readers and image search.",
+                recommended_action="Write unique, descriptive alt text for each distinct content image.",
+                auto_fixable=False,
+                risk_class=RiskClass.ADVISORY,
+                required_capability="source_code",
+                verification_check="onpage.images",
+            ))
         return findings

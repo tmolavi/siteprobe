@@ -15,8 +15,8 @@
 ## Əsas İmkanlar
 
 - **AsyncIO Skaneri:** `robots.txt` və XML sitemap uyğun sürətli tarama və SQLite saxlama.
-- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması və server/klient DOM müqayisəsi.
-- **Schema.org və GEO / AEO Hazırlığı:** JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
+- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması, `noopener/noreferrer` olmayan `target="_blank"` keçidləri, təkrarlanan `alt` mətnləri və server/klient DOM müqayisəsi.
+- **Schema.org və GEO / AEO Hazırlığı:** `@graph` və çoxlu `@type` dəstəkli JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
 - **Təhlükəsiz Avtodüzəliş və Yoxlama (`fix` / `verify`):** Dəyişiklikdən əvvəl yaddaşda surət saxlayır və yoxlama uğursuz olarsa geri qaytarır.
 - **Google Yeniləmə Təsiri Analizi (`update-triage`):** Search Console CSV faylları üzərindən texniki xəta və alqoritm yeniləməsi analizi.
 - **FastMCP Serveri:** AI kodlaşdırma agentləri üçün 14 native MCP aləti.

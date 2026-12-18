@@ -15,8 +15,8 @@
 ## Temel Özellikler
 
 - **AsyncIO Tarayıcı:** `robots.txt` ve XML site haritası uyumlu hızlı tarama ve SQLite depolama.
-- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri ve sunucu/istemci DOM karşılaştırması.
-- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
+- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri, `noopener/noreferrer` eksik `target="_blank"` bağlantıları, yinelenen `alt` metinleri ve sunucu/istemci DOM karşılaştırması.
+- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** `@graph` ve çoklu `@type` destekli JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
 - **Güvenli Otomatik Düzeltme ve Doğrulama (`fix` / `verify`):** Değişiklik öncesi bellek içi anlık görüntü alır ve doğrulama başarısız olursa otomatik geri alır.
 - **Google Güncelleme Etki Triyajı (`update-triage`):** Search Console CSV verileriyle teknik sorun ve algoritma güncellemesi analizi.
 - **FastMCP Sunucusu:** Yapay zeka kodlama ajanları için 14 yerel MCP aracı.

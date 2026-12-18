@@ -85,6 +85,7 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str, 
                 "text": a.get_text(strip=True),
                 "internal": internal,
                 "rel": rel,
+                "target": (a.get("target") or "").strip(),
             })
 
     # Images
@@ -120,23 +121,36 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str, 
         elif prop.startswith("twitter:"):
             page.twitter_card[prop] = cont
 
-    # Schema.org JSON-LD
+    # Schema.org JSON-LD (supports single objects, lists, and @graph arrays)
+    def _collect_schema_types(node: Any) -> None:
+        if isinstance(node, dict):
+            stype = node.get("@type")
+            if isinstance(stype, list):
+                for t in stype:
+                    if isinstance(t, str) and t.strip():
+                        page.schema_types.append(t.strip())
+            elif isinstance(stype, str) and stype.strip():
+                page.schema_types.append(stype.strip())
+            graph = node.get("@graph")
+            if isinstance(graph, list):
+                for g_item in graph:
+                    _collect_schema_types(g_item)
+        elif isinstance(node, list):
+            for item in node:
+                _collect_schema_types(item)
+
     for script in soup.find_all("script", type="application/ld+json"):
         if script.string:
             try:
                 data = json.loads(script.string)
                 if isinstance(data, dict):
                     page.schema_raw.append(data)
-                    stype = data.get("@type")
-                    if stype:
-                        page.schema_types.append(stype if isinstance(stype, str) else str(stype))
+                    _collect_schema_types(data)
                 elif isinstance(data, list):
                     for item in data:
                         if isinstance(item, dict):
                             page.schema_raw.append(item)
-                            stype = item.get("@type")
-                            if stype:
-                                page.schema_types.append(stype if isinstance(stype, str) else str(stype))
+                            _collect_schema_types(item)
             except Exception:
                 page.schema_raw.append({"_parse_error": True, "raw": script.string[:200]})
 

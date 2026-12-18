@@ -35,4 +35,28 @@ class BrokenLinkCheck(BaseCheck):
                         required_capability="source_code",
                         verification_check="technical.links",
                     ))
+
+        unsafe_blank = [
+            link.get("href", "")
+            for link in page.links
+            if link.get("target", "").lower() == "_blank"
+            and "noopener" not in link.get("rel", "").lower()
+            and "noreferrer" not in link.get("rel", "").lower()
+        ]
+        if unsafe_blank:
+            findings.append(Finding(
+                id="technical.links.unsafe_target_blank",
+                category=self.category,
+                severity=Severity.MEDIUM,
+                confidence=1.0,
+                url=page.url,
+                title=f"{len(unsafe_blank)} target=_blank link(s) missing rel='noopener noreferrer'",
+                evidence={"count": len(unsafe_blank), "sample_hrefs": unsafe_blank[:5]},
+                why_it_matters="Links opening in a new tab without rel='noopener noreferrer' expose window.opener to external pages (reverse tabnabbing).",
+                recommended_action="Add rel='noopener noreferrer' to all target='_blank' anchor tags.",
+                auto_fixable=True,
+                risk_class=RiskClass.SAFE_AUTOFIX,
+                required_capability="source_code",
+                verification_check="technical.links",
+            ))
         return findings
