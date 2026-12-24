@@ -81,3 +81,10 @@ siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
 - **[أداة مجانية لذكاء الويب وتحليل السيو وGEO](https://molavi.pro/ar/tools/web-intelligence)** — أداة تحليل مجانية عبر المتصفح لفحص السيو التقني وحالة SSR وجاهزية GEO.
 
 </div>
+
+---
+
+## سجل التحديثات (24 ديسمبر 2026)
+
+- **فصل روبوتات البحث عن روبوتات التدريب:** إضافة `ChatGPT-User` و`Claude-SearchBot` و`Claude-User` إلى `RobotsParser` مع تصنيفها إلى `search_retrieval` و`training`.
+- **دعم Content-Signal:** إضافة تحليل توجيهات `Content-Signal` (`ai-train` و`search` و`ai-input`) وفحص `geo.content_signal.search_blocked` مع إصلاح إعادة ضبط مجموعات `User-agent`.

@@ -77,3 +77,10 @@ SiteProbe skan, texniki SEO, SSR yoxlaması və lokal düzəlişlər üçün **1
 - **[AI Visibility və GEO Audit Bələdçisi](https://molavi.pro/az/notes/ai-visibility-audit-checklist-2026)** — Süni intellekt axtarış sistemlərində görünməni artırmaq üçün texniki və GEO audit bələdçisi.
 - **[GEO nədir? Generativ axtarış üçün optimallaşdırma](https://molavi.pro/az/notes/what-is-geo)** — Generativ axtarış sistemlərinin mənbələri necə seçdiyini izah edən əsas bələdçi.
 - **[Pulsuz Veb Kəşfiyyatı və Texniki SEO / GEO Analiz Aləti](https://molavi.pro/az/tools/web-intelligence)** — Brauzer üzərindən pulsuz texniki SEO, SSR və GEO yoxlaması.
+
+---
+
+## Yenilənmə Qeydləri (24 Dekabr 2026)
+
+- **AI Axtarış və Təlim Botlarının Ayrılması:** `RobotsParser` moduluna `ChatGPT-User`, `Claude-SearchBot` və `Claude-User` əlavə edildi, botlar `search_retrieval` və `training` olaraq qruplaşdırıldı.
+- **Content-Signal Dəstəyi:** `Content-Signal` (`ai-train`, `search`, `ai-input`) direktiv təhlili, `geo.content_signal.search_blocked` yoxlaması və `RobotsParser.parse()` qrup sıfırlama düzəlişi əlavə edildi.

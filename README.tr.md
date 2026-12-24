@@ -84,3 +84,10 @@ Tüm sağlayıcı matrisi ve yapılandırma standartları için [`docs/MOLAVI-AI
 - **[Google AI Görünürlüğü ve AI Visibility Denetim Rehberi](https://molavi.pro/tr/notes/ai-visibility-audit-checklist-2026)** — Yapay zeka arama motorlarında marka görünürlüğünü artırmak için pratik teknik ve GEO denetim rehberi.
 - **[GEO Nedir? Üretken Motor Optimizasyonu](https://molavi.pro/tr/notes/what-is-geo)** — Üretken arama sistemlerinin kaynakları nasıl seçtiğini ve alıntıladığını açıklayan temel rehber.
 - **[Ücretsiz Web İstihbaratı ve Teknik SEO / GEO Analiz Aracı](https://molavi.pro/tr/tools/web-intelligence)** — Tarayıcı üzerinden anlık teknik SEO, SSR ve GEO kontrolü.
+
+---
+
+## Güncelleme Notları (24 Aralık 2026)
+
+- **Yapay Zeka Arama ve Eğitim Botu Ayrımı:** `RobotsParser` modülüne `ChatGPT-User`, `Claude-SearchBot` ve `Claude-User` eklendi; botlar `search_retrieval` ve `training` olarak ayrıştırıldı.
+- **Content-Signal Desteği:** `Content-Signal` (`ai-train`, `search`, `ai-input`) yönerge ayrıştırması, `geo.content_signal.search_blocked` denetimi ve `RobotsParser.parse()` grup sıfırlama düzeltmesi eklendi.

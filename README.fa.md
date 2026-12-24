@@ -107,3 +107,10 @@ SiteProbe برای خزش، سئو تکنیکال، بررسی SSR، اعتبا�
 - **[ابزار رایگان ممیزی سئو، سنجش رندر سرور (SSR) و هوش مصنوعی](https://molavi.pro/fa/tools/web-intelligence)** — ابزار آنلاین رایگان برای ممیزی سئو تکنیکال، وضعیت SSR و آمادگی GEO.
 
 </div>
+
+---
+
+## گزارش به‌روزرسانی (۳ دی ۱۴۰۵ / 2026-12-24)
+
+- **تفکیک ربات‌های جستجوی هوش مصنوعی از آموزش مدل:** ربات‌های `ChatGPT-User`، `Claude-SearchBot` و `Claude-User` به `RobotsParser` اضافه شدند تا بین دسترسی جستجو (`search_retrieval`) و آموزش (`training`) تفکیک دقیق انجام شود.
+- **پشتیبانی از Content-Signal:** تحلیل دستورالعمل `Content-Signal` (`ai-train`، `search`، `ai-input`) و بررسی `geo.content_signal.search_blocked` به همراه اصلاح بازنشانی گروه‌های `User-agent` در `RobotsParser.parse()` اضافه شد.

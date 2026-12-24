@@ -21,7 +21,7 @@ class GeoAeoCheck(BaseCheck):
             if robots:
                 ai_status = robots.get_ai_crawler_status()
                 blocked_search_bots = []
-                for bot_name in ["OAI-SearchBot", "PerplexityBot", "ClaudeBot"]:
+                for bot_name in ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "ClaudeBot"]:
                     if bot_name in ai_status and not ai_status[bot_name]["allowed"]:
                         blocked_search_bots.append(bot_name)
 
@@ -35,7 +35,25 @@ class GeoAeoCheck(BaseCheck):
                         title=f"AI search retrieval crawlers blocked: {', '.join(blocked_search_bots)}",
                         evidence={"blocked_bots": blocked_search_bots, "status": ai_status},
                         why_it_matters="Blocking AI retrieval bots prevents your site from being cited as an authoritative source in ChatGPT, Perplexity, or Claude answers.",
-                        recommended_action="Allow OAI-SearchBot and PerplexityBot in robots.txt while optionally disallowing general scraping bots (e.g. CCBot).",
+                        recommended_action="Allow OAI-SearchBot, ChatGPT-User, PerplexityBot, and Claude-SearchBot in robots.txt while optionally disallowing training bots (e.g. GPTBot, CCBot).",
+                        auto_fixable=True,
+                        risk_class=RiskClass.SAFE_AUTOFIX,
+                        required_capability="source_code",
+                        verification_check="geo.ai_search",
+                    ))
+
+                content_signals = robots.get_content_signals() if hasattr(robots, "get_content_signals") else {}
+                if content_signals.get("search") == "no" or content_signals.get("ai-input") == "no":
+                    findings.append(Finding(
+                        id="geo.content_signal.search_blocked",
+                        category=self.category,
+                        severity=Severity.HIGH,
+                        confidence=0.95,
+                        url=page.url,
+                        title="Content-Signal directive restricts AI search or RAG input",
+                        evidence={"content_signals": content_signals},
+                        why_it_matters="Setting Content-Signal search=no or ai-input=no signals AI search engines not to cite or ground answers with your pages.",
+                        recommended_action="Set 'Content-Signal: ai-train=no, search=yes, ai-input=yes' to protect training rights while preserving AI search citations.",
                         auto_fixable=True,
                         risk_class=RiskClass.SAFE_AUTOFIX,
                         required_capability="source_code",

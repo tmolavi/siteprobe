@@ -539,3 +539,10 @@ See the full provider matrix, fallback patterns, and `.env` templates in [`docs/
 
 SiteProbe is licensed under the [MIT License](LICENSE).
 Copyright &copy; 2026 Taqi Molavi.
+
+---
+
+## Update Log (2026-12-24)
+
+- **AI Search vs. Training Bot Separation:** Added `ChatGPT-User`, `Claude-SearchBot`, and `Claude-User` to `RobotsParser`, categorizing crawlers into `search_retrieval` vs. `training`.
+- **Content-Signal Support:** Added `Content-Signal` directive parsing (`ai-train`, `search`, `ai-input`) and GEO audit checks (`geo.content_signal.search_blocked`) plus `RobotsParser.parse()` multi-group reset fix.
